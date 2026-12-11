@@ -139,6 +139,34 @@ jobs:
           path: build/release/*.zip
           if-no-files-found: error
           retention-days: 14
+  macos:
+    name: macOS (universal)
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Set up Flutter
+        uses: ./.github/actions/setup-flutter
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Analyze Dart and Flutter code
+        run: flutter analyze
+      - name: Run tests
+        run: flutter test --concurrency=1
+      - name: Build and validate universal bundle and entitlements
+        run: ./scripts/build_macos.sh
+      - name: Upload universal build
+        uses: actions/upload-artifact@v7
+        with:
+          name: ci-macos-universal-${{ github.sha }}
+          path: build/release/*.zip
+          if-no-files-found: error
+          retention-days: 14
   required:
     name: CI required
     if: always()
@@ -146,6 +174,7 @@ jobs:
       - changes
       - android
       - windows
+      - macos
     runs-on: ubuntu-latest
     steps:
       - name: Require every platform and architecture
@@ -154,13 +183,16 @@ jobs:
           CODE: ${{ needs.changes.outputs.code }}
           ANDROID_RESULT: ${{ needs.android.result }}
           WINDOWS_RESULT: ${{ needs.windows.result }}
+          MACOS_RESULT: ${{ needs.macos.result }}
         run: |
           set -euo pipefail
           test "$CHANGES_RESULT" = success
           if [[ "$CODE" == true ]]; then
             test "$ANDROID_RESULT" = success
             test "$WINDOWS_RESULT" = success
+            test "$MACOS_RESULT" = success
           else
             test "$ANDROID_RESULT" = skipped
             test "$WINDOWS_RESULT" = skipped
+            test "$MACOS_RESULT" = skipped
           fi

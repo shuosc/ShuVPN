@@ -1,4 +1,4 @@
-// ShuVPN — Sangfor aTrust RVPN client for Android and Windows.
+// ShuVPN — Sangfor aTrust RVPN client for Android, Windows, and macOS.
 //
 // Architecture: `lib/app` owns the theme, the router and the provider scope;
 // `lib/core` owns the state that outlives a screen (connection, account,

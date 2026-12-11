@@ -22,7 +22,9 @@ Windows 版本可以打开 [release 页面](https://github.com/shuosc/ShuVPN/rel
 > 目前 Windows 版本仅支持代理连接，需要手动配置系统或应用代理。使用时请保持应用运行，最小化不影响连接，关闭窗口则会断开连接。
 
 ### macOS
-macOS 版本提供 Intel（x64）和 Apple Silicon（arm64）两种 ZIP 包，需要 macOS 12 或更新版本。下载后解压，将 `ShuVPN.app` 放入「应用程序」即可。
+macOS 版本提供 universal ZIP，同时支持 Intel（x64）和 Apple Silicon（arm64），需要 macOS 12 或更新版本。下载后解压，将 `ShuVPN.app` 放入「应用程序」即可。
+
+macOS 版默认在 `127.0.0.1:3322` 启动 HTTP 代理、在 `127.0.0.1:2233` 启动 SOCKS5 代理；应用不会修改系统代理，也不会接管整机网络。使用时请保持应用运行，最小化不影响连接，关闭窗口则会断开连接。
 
 应用未使用 Apple 开发者证书签名或公证，仅保留运行所需的本地临时签名。首次打开时可能需要在「系统设置 → 隐私与安全性」中允许打开。
 
@@ -80,6 +82,12 @@ sudo apt-get install --no-install-recommends -y \
 flutter pub get
 flutter devices
 flutter run -d <device-id>
+```
+
+构建并校验 macOS universal 发布包：
+
+```shell
+./scripts/build_macos.sh
 ```
 
 运行测试：
