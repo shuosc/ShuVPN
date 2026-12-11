@@ -31,6 +31,7 @@ flutter run -d <device-id>
 
 Android 开发需要 Android Studio 和已配置的 Android SDK。
 Windows 开发需要 Visual Studio 的「使用 C++ 的桌面开发」工作负载、MSVC、CMake 和 Windows SDK；使用 `flutter doctor -v` 检查后可运行 `flutter run -d windows`。
+macOS 开发需要 Xcode；使用 `flutter doctor -v` 检查后可运行 `flutter run -d macos`，发布包用 `./scripts/build_macos.sh` 构建。
 <!-- iOS 开发需要 Xcode，以及可用的 Simulator 或真机设备。 -->
 
 ## 项目方向与功能建议

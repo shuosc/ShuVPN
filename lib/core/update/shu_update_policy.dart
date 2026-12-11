@@ -2,7 +2,8 @@ import 'package:flutter/foundation.dart';
 
 /// 检查更新在哪些平台上开着。
 ///
-/// 只开 Android：发布产物只有 APK 一种。
+/// 只开 Android：当前自动更新通道只发布 APK；macOS 等桌面包从 Release 页面
+/// 手动下载。
 ///
 /// 判据用 [defaultTargetPlatform] 而不是 `dart:io` 的 `Platform` —— 它可以在
 /// debug 构建下被改写，这样 widget 测试既能量到「安卓上有这一行」，也能把平台

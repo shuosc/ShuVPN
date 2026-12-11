@@ -58,6 +58,21 @@ void main() {
       expect(settings.socksPort, 2233);
     });
 
+    test('macOS defaults to two loopback proxies with no TUN', () async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      final settings = await SettingsStore.load();
+      addTearDown(settings.dispose);
+
+      expect(settings.vpnEnabled, isFalse);
+      expect(settings.httpProxyEnabled, isTrue);
+      expect(settings.socksProxyEnabled, isTrue);
+      expect(settings.httpListen.address, '127.0.0.1');
+      expect(settings.socksListen.address, '127.0.0.1');
+      expect(settings.httpPort, 3322);
+      expect(settings.socksPort, 2233);
+    });
+
     test('Android retains the system VPN defaults', () async {
       debugDefaultTargetPlatformOverride = TargetPlatform.android;
       SharedPreferences.setMockInitialValues(<String, Object>{});

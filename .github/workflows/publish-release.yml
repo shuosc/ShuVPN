@@ -108,6 +108,7 @@ jobs:
           case "$PLATFORM" in
             android) architectures=(arm64-v8a armeabi-v7a x86_64 universal); extension=apk ;;
             windows) architectures=(x64 arm64); extension=zip ;;
+            macos) architectures=(universal); extension=zip ;;
             *) echo "Unsupported platform: $PLATFORM"; exit 1 ;;
           esac
           for architecture in "${architectures[@]}"; do

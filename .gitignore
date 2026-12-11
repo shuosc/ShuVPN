@@ -4,6 +4,7 @@
 .packages
 build/
 coverage/
+/dist/
 
 android/.gradle/
 android/.kotlin/
