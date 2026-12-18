@@ -42,6 +42,29 @@ iOS/iPadOS 版本提供 arm64 无签名 IPA，需要 iOS/iPadOS 15 或更新版�
 
 如果您遇到了本应用中不符合预期的行为，欢迎先查看已有的 [Issues](https://github.com/shuosc/ShuVPN/issues)，也可以[新建 Issue](https://github.com/shuosc/ShuVPN/issues/new/choose) 反馈问题或提出建议。修复问题或新增功能时，欢迎提交 Pull Request。
 
+## 常见问题
+
+### 同时使用 Clash 和 ShuVPN 时，部分校内网站超时
+
+如果 ShuVPN 已连接，学校主页能打开，但教务系统超时，请检查 `jwxt.shu.edu.cn` 的系统解析结果是否落在 Mihomo 的 `dns.fake-ip-range` 内。在 macOS 上可用 `dscacheutil -q host -a name jwxt.shu.edu.cn` 查看。
+
+通过 ShuVPN 的 HTTP 或 SOCKS5 代理访问 aTrust 资源时，ShuVPN 先按域名匹配。域名未命中时，它会用系统解析出的 IPv4 地址再次匹配。如果拿到的是 Clash 分配的虚拟 IP，校园网关就可能收到一个只在本机有效的地址。仅添加 `DIRECT` 分流规则无法解决这个解析问题。
+
+当 `dns.enhanced-mode` 为 `fake-ip` 且 `dns.fake-ip-filter-mode` 为 `blacklist`（默认值）时，在现有的 `dns.fake-ip-filter` 列表中追加 `"+.shu.edu.cn"`，保留原有条目。
+
+```yaml
+dns:
+  fake-ip-filter:
+    - "+.shu.edu.cn"
+```
+
+其他[过滤模式](https://wiki.metacubex.one/config/dns/#fake-ip-filter-mode)的写法不同。
+
+- `rule` 模式下，在 `fake-ip-filter` 中把 `DOMAIN-SUFFIX,shu.edu.cn,real-ip` 放在可能匹配上大域名的 `fake-ip` 规则之前。
+- `whitelist` 模式下，只有匹配的域名才会获得虚拟 IP。请检查并排除覆盖上大域名的条目，不要追加上面的通配符。
+
+重新加载配置，确认域名不再解析到虚拟 IP，再访问[教务系统](https://jwxt.shu.edu.cn/)。如果使用 Clash 分流，请同时在连接记录中确认该请求经过 ShuVPN 代理。
+
 ## 编译说明
 
 本应用使用 [Dart](https://dart.dev/) 和 [Flutter](https://flutter.dev/) 开发。
